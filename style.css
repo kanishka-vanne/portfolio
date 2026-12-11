@@ -180,3 +180,9 @@ button{font:inherit;cursor:pointer}
 .like.liked .heart{transform:scale(1.15)}
 .like.pop{animation:likepop .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes likepop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* ---------- double-tap heart ---------- */
+.tile .burst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-size:4.6rem;color:#e2568f;text-shadow:0 6px 18px #e2568f55;opacity:0}
+.tile .burst.go{animation:burst 1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}28%{opacity:1;transform:scale(1.18)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
