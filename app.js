@@ -169,8 +169,11 @@
     if(!audio) return;
     audio.volume=.45;
     var p=audio.play();
-    if(p&&p.catch){ p.catch(function(){}); }
-    setIcon(true);
+    if(p&&p.then){
+      p.then(function(){ setIcon(true); }).catch(function(){ setIcon(false); });
+    } else {
+      setIcon(true);
+    }
   }
   function stopAudio(){
     if(!audio) return;
@@ -180,6 +183,15 @@
   if(audio&&btn){
     audio.volume=.45;
     setIcon(false);
+    /* pick the track up where it left off when moving between pages */
+    var TIME_KEY='kv-sound-time';
+    try{
+      var t=parseFloat(sessionStorage.getItem(TIME_KEY)||'0');
+      if(t>0 && isFinite(t)){ audio.addEventListener('loadedmetadata',function(){ try{ audio.currentTime=t; }catch(e){} },{once:true}); }
+    }catch(e){}
+    window.addEventListener('pagehide',function(){
+      try{ sessionStorage.setItem(TIME_KEY,String(audio.currentTime||0)); }catch(e){}
+    });
     btn.addEventListener('click',function(ev){
       ev.stopPropagation();
       if(audio.paused){ try{ localStorage.setItem(MUTE_KEY,'on'); }catch(e){} startAudio(); }
@@ -197,5 +209,9 @@
     }
     document.addEventListener('pointerdown',armOnce,true);
     document.addEventListener('keydown',armOnce,true);
+    /* never switch itself off: keep playing unless someone muted it */
+    var pref0='on';
+    try{ pref0=localStorage.getItem(MUTE_KEY)||'on'; }catch(e){}
+    if(pref0!=='off'){ startAudio(); }
   }
 })();
