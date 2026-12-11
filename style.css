@@ -110,9 +110,13 @@ button{font:inherit;cursor:pointer}
 
 /* ---------- floating controls ---------- */
 .fabs{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:50}
-.fab{width:52px;height:52px;border-radius:50%;border:1px solid #d6b5c2;background:#f9e6ee;color:#211e24;font-size:1.15rem;display:grid;place-items:center;box-shadow:0 10px 24px #0004;transition:transform .25s ease,background .25s ease}
+.fab{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid #d6b5c2;background:#f9e6ee;color:#211e24;font-size:1.15rem;display:grid;place-items:center;box-shadow:0 10px 24px #0004;transition:transform .25s ease,background .25s ease,opacity .25s ease,filter .25s ease}
 .fab:hover{transform:translateY(-3px) scale(1.06);background:#f3cfdd}
-.fab.playing{background:#f7d3e2;animation:pulse 2.4s ease-in-out infinite;font-size:1.35rem}
+.fab.playing{background:#fbe0ec;font-size:1.35rem}
+.fab.playing::before,.fab.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #e7b9cb;animation:ring 2.2s ease-out infinite;pointer-events:none}
+.fab.playing::after{animation-delay:1.1s}
+@keyframes ring{0%{transform:scale(.82);opacity:.85}75%{transform:scale(1.42);opacity:0}100%{transform:scale(1.42);opacity:0}}
+.fab:not(.playing){opacity:.8;filter:grayscale(.3)}
 @keyframes pulse{0%,100%{box-shadow:0 10px 24px #0004,0 0 0 0 #e7b9cb88}50%{box-shadow:0 10px 24px #0004,0 0 0 12px #e7b9cb00}}
 
 @media(max-width:850px){

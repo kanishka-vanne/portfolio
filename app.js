@@ -89,20 +89,33 @@
     'Two years, one notebook, and a lot of erasers.',
     'If one of these feels like you, then it\'s yours too.',
     'I\'m 18 and still figuring it out. That\'s allowed, right?',
-    'This is my universe. You\'re welcome in it.'
+    'This is my universe. You\'re welcome in it.',
+    'Most of these started as mistakes I decided to keep.',
+    'I draw faces more than anything else. Eyes are the part I never get bored of.',
+    'Red is the only colour I trust.',
+    'Science in the day, sketchbook at night. Both are the same thing to me: figuring things out.',
+    'I don\'t draw to be perfect. I draw to get it out of my head.',
+    'Every drawing here is unfinished in my head, even the ones that look done.',
+    'If you\'re reading this, thank you for walking around my head for a minute.'
   ];
+  var bag=[];
+  function nextNote(){
+    if(!bag.length){
+      bag=notes.map(function(_,i){return i;});
+      for(var k=bag.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=bag[k]; bag[k]=bag[j]; bag[j]=t; }
+    }
+    return bag.pop();
+  }
   var pop=null,popTimer=null,lastNote=-1;
   function setIcon(on){
     if(!btn) return;
-    btn.textContent = on ? '🍪' : '🔇';
+    btn.textContent = '🍪';
     if(on){ btn.classList.add('playing'); } else { btn.classList.remove('playing'); }
     btn.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on');
     btn.title = on ? 'Music on' : 'Music off';
   }
   function showNote(){
-    var i=Math.floor(Math.random()*notes.length);
-    if(notes.length>1 && i===lastNote){ i=(i+1)%notes.length; }
-    lastNote=i;
+    var i=nextNote();
     if(pop){ clearTimeout(popTimer); pop.remove(); }
     pop=document.createElement('div');
     pop.className='cookie-pop';
