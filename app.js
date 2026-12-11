@@ -91,12 +91,18 @@
     'I\'m 18 and still figuring it out. That\'s allowed, right?',
     'This is my universe. You\'re welcome in it.',
     'Most of these started as mistakes I decided to keep.',
-    'I draw faces more than anything else. Eyes are the part I never get bored of.',
     'Red is the only colour I trust.',
-    'Science in the day, sketchbook at night. Both are the same thing to me: figuring things out.',
+    'Science in the day, sketchbook at night. Both are the same thing to me.',
     'I don\'t draw to be perfect. I draw to get it out of my head.',
-    'Every drawing here is unfinished in my head, even the ones that look done.',
-    'If you\'re reading this, thank you for walking around my head for a minute.'
+    'Half of these were drawn at 1am when I should have been asleep.',
+    'My mother calls it wasting paper. I call it thinking.',
+    'I\'m scared of being ordinary, so I keep making things.',
+    'Nobody teaches you what to do with a feeling. So I put it on paper.',
+    'Zoom in and you\'ll find every wrong line I was too lazy to erase.',
+    'I\'d rather be remembered for something I made than something I said.',
+    'Some days I can\'t draw at all. Those days I just look at the old ones.',
+    'I still can\'t draw hands properly. I do them anyway.',
+    'Thank you for walking around my head for a minute.'
   ];
   var bag=[];
   function nextNote(){
