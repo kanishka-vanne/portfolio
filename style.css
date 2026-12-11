@@ -86,7 +86,7 @@ button{font:inherit;cursor:pointer}
 .js .tile:not(.in) .pop{opacity:0}
 .tile.in .pop{animation:tilepop .62s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0s)}
 @keyframes tilepop{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:none}}
-.tile img{display:block;width:100%;height:auto;border-radius:8px}
+.tile img{display:block;width:100%;height:auto;border-radius:8px;touch-action:manipulation}
 .tile figcaption{font-size:.7rem;color:#b08aa0;text-align:center;padding:7px 2px 3px;letter-spacing:.14em}
 .tile .tape{position:absolute;top:-10px;left:50%;width:66px;height:20px;margin-left:-33px;background:linear-gradient(180deg,#fbe3ee,#f3c6dc);border-radius:2px;transform:rotate(-2.5deg);opacity:.85;box-shadow:0 2px 6px #a4527a1a;transition:opacity .3s,transform .3s;pointer-events:none}
 .tile:hover .tape{opacity:1;transform:rotate(-1deg) translateY(-2px)}

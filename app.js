@@ -93,35 +93,64 @@
     });
   });
 
-  /* --- lightbox --- */
+  /* --- lightbox + double tap like --- */
   var lb=document.getElementById('lightbox');
   if(lb){
     var img=lb.querySelector('img');
+    var DBL=450;
     document.querySelectorAll('.tile').forEach(function(t){
-      var tapTimer=null;
+      var lastTap=0, openTimer=null;
       function burst(){
         var b=document.createElement('span');
         b.className='burst';
         b.textContent='\u2665';
         t.appendChild(b);
         requestAnimationFrame(function(){ b.classList.add('go'); });
-        setTimeout(function(){ b.remove(); },1050);
+        setTimeout(function(){ if(b.parentNode) b.remove(); },1050);
       }
-      t.addEventListener('click',function(ev){
-        if(ev.target.closest && ev.target.closest('.like')) return;
-        if(tapTimer){
-          clearTimeout(tapTimer); tapTimer=null;
-          var likeBtn=t.querySelector('.like');
-          if(likeBtn && !likeBtn.classList.contains('liked')) likeBtn.click();
-          burst();
+      function likeNow(){
+        var btn2=t.querySelector('.like');
+        if(btn2 && !btn2.classList.contains('liked')) btn2.click();
+        burst();
+      }
+      function openNow(){
+        var src=t.querySelector('img').getAttribute('src');
+        img.setAttribute('src',src);
+        lb.classList.add('open');
+      }
+      function tap(){
+        var now=Date.now();
+        if(now-lastTap<DBL){
+          lastTap=0;
+          if(openTimer){ clearTimeout(openTimer); openTimer=null; }
+          likeNow();
           return;
         }
-        tapTimer=setTimeout(function(){
-          tapTimer=null;
-          var src=t.querySelector('img').getAttribute('src');
-          img.setAttribute('src',src);
-          lb.classList.add('open');
-        },320);
+        lastTap=now;
+        if(openTimer) clearTimeout(openTimer);
+        openTimer=setTimeout(function(){ openTimer=null; lastTap=0; openNow(); },DBL);
+      }
+      var sx=0, sy=0, moved=false;
+      t.addEventListener('touchstart',function(ev){
+        var tp=ev.touches[0]; if(!tp) return;
+        sx=tp.clientX; sy=tp.clientY; moved=false;
+      },{passive:true});
+      t.addEventListener('touchmove',function(ev){
+        var tp=ev.touches[0]; if(!tp) return;
+        if(Math.abs(tp.clientX-sx)>10 || Math.abs(tp.clientY-sy)>10) moved=true;
+      },{passive:true});
+      t.addEventListener('touchend',function(ev){
+        if(moved) return;
+        if(ev.target.closest && ev.target.closest('.like')) return;
+        ev.preventDefault();
+        t.__touched=true;
+        setTimeout(function(){ t.__touched=false; },700);
+        tap();
+      },{passive:false});
+      t.addEventListener('click',function(ev){
+        if(ev.target.closest && ev.target.closest('.like')) return;
+        if(t.__touched){ t.__touched=false; return; }
+        tap();
       });
     });
     lb.addEventListener('click',function(){ lb.classList.remove('open'); });
