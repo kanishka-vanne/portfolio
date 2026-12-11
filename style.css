@@ -112,7 +112,7 @@ button{font:inherit;cursor:pointer}
 .fabs{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:50}
 .fab{width:52px;height:52px;border-radius:50%;border:1px solid #d6b5c2;background:#f9e6ee;color:#211e24;font-size:1.15rem;display:grid;place-items:center;box-shadow:0 10px 24px #0004;transition:transform .25s ease,background .25s ease}
 .fab:hover{transform:translateY(-3px) scale(1.06);background:#f3cfdd}
-.fab.playing{background:#e7b9cb;animation:pulse 2.4s ease-in-out infinite}
+.fab.playing{background:#f7d3e2;animation:pulse 2.4s ease-in-out infinite;font-size:1.35rem}
 @keyframes pulse{0%,100%{box-shadow:0 10px 24px #0004,0 0 0 0 #e7b9cb88}50%{box-shadow:0 10px 24px #0004,0 0 0 12px #e7b9cb00}}
 
 @media(max-width:850px){
@@ -152,3 +152,14 @@ button{font:inherit;cursor:pointer}
   .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
   *{animation-duration:.001s !important}
 }
+
+/* ---------- cookie pop-up ---------- */
+.cookie-pop{position:fixed;left:50%;bottom:98px;z-index:80;display:flex;align-items:center;gap:10px;
+  width:min(86vw,344px);padding:14px 18px;border-radius:18px;
+  background:linear-gradient(135deg,#fde9f2,#f7cde0 60%,#f3d6ee);border:1px solid #efbcd2;
+  box-shadow:0 18px 42px #a4527a38;pointer-events:none;
+  opacity:0;transform:translateX(-50%) translateY(16px) scale(.94);
+  transition:opacity .3s ease,transform .38s cubic-bezier(.2,.8,.3,1)}
+.cookie-pop.in{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.cookie-pop p{margin:0;font-size:.88rem;line-height:1.4;color:#6d3f56;font-weight:600}
+.cp-spark{color:#d2799f;font-size:.95rem;animation:twinkle 2.2s ease-in-out infinite}

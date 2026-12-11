@@ -79,22 +79,47 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
   }
 
-  /* --- music --- */
-  var audio=document.getElementById('bgm'), btn=document.getElementById('musicbtn');
+  /* --- sound on/off, starts on the first tap anywhere --- */
+  var audio=document.getElementById('bgm'), btn=document.getElementById('soundbtn');
+  var MUTE_KEY='kv-sound';
+  function setIcon(on){
+    if(!btn) return;
+    btn.textContent = on ? '🍪' : '🔇';
+    if(on){ btn.classList.add('playing'); } else { btn.classList.remove('playing'); }
+    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    btn.dataset.on = on ? '1' : '0';
+    btn.title = on ? 'Sound on' : 'Sound off';
+  }
+  function startAudio(){
+    if(!audio) return;
+    audio.volume=.45;
+    var p=audio.play();
+    if(p&&p.catch){ p.catch(function(){}); }
+    setIcon(true);
+  }
+  function stopAudio(){
+    if(!audio) return;
+    audio.pause();
+    setIcon(false);
+  }
   if(audio&&btn){
     audio.volume=.45;
-    btn.addEventListener('click',function(){
-      if(audio.paused){ audio.play(); btn.classList.add('playing'); btn.textContent='❚❚'; btn.setAttribute('aria-label','Pause music'); }
-      else { audio.pause(); btn.classList.remove('playing'); btn.textContent='♪'; btn.setAttribute('aria-label','Play music'); }
+    setIcon(false);
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      if(audio.paused){ try{ localStorage.setItem(MUTE_KEY,'on'); }catch(e){} startAudio(); }
+      else { try{ localStorage.setItem(MUTE_KEY,'off'); }catch(e){} stopAudio(); }
     });
-  }
-
-  /* --- cookie surprise --- */
-  var ck=document.getElementById('cookie');
-  if(ck){
-    ck.addEventListener('click',function(){
-      var notes=['Keep creating, Kanishka! ✨','Small steps are still progress. ♡','Your universe, your rules. 🌙','Stay curious, stay kind. 🍪'];
-      alert(notes[Math.floor(Math.random()*notes.length)]);
-    });
+    function armOnce(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('#soundbtn')) return;
+      document.removeEventListener('pointerdown',armOnce,true);
+      document.removeEventListener('keydown',armOnce,true);
+      var pref='on';
+      try{ pref=localStorage.getItem(MUTE_KEY)||'on'; }catch(e){}
+      if(pref==='off') return;
+      if(audio.paused) startAudio();
+    }
+    document.addEventListener('pointerdown',armOnce,true);
+    document.addEventListener('keydown',armOnce,true);
   }
 })();
