@@ -186,3 +186,7 @@ button{font:inherit;cursor:pointer}
   font-size:4.6rem;color:#e2568f;text-shadow:0 6px 18px #e2568f55;opacity:0}
 .tile .burst.go{animation:burst 1s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes burst{0%{opacity:0;transform:scale(.4)}28%{opacity:1;transform:scale(1.18)}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.32)}}
+
+/* keep the arthead text clear of the floating sparkles */
+.arthead .sparkles{z-index:0;opacity:.5}
+.arthead h2,.arthead p{position:relative;z-index:2}
