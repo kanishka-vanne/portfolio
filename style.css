@@ -43,11 +43,11 @@ button{font:inherit;cursor:pointer}
 .cta{display:inline-block;background:#211e24;color:#fff;padding:12px 22px;border-radius:30px;font-weight:800;font-size:.9rem;transition:transform .3s ease,box-shadow .3s ease}
 .cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 26px #0005}
 
-.photo-card{background:#fff;padding:10px 10px 34px;border:1px solid #d9bdc9;box-shadow:var(--shadow);position:relative;transition:transform .5s ease}
+.photo-card{background:#fff;width:100%;max-width:206px;justify-self:center;padding:9px 9px 30px;border:1px solid #d9bdc9;box-shadow:var(--shadow);position:relative;transition:transform .5s ease}
 .photo-card.left{transform:rotate(-3deg)}
 .photo-card.right{transform:rotate(3deg)}
-.photo-card img{display:block;width:100%;height:250px;object-fit:cover;border-radius:2px}
-.photo-card figcaption{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:.78rem;color:var(--muted);font-style:italic}
+.photo-card img{display:block;width:100%;height:212px;object-fit:cover;border-radius:2px}
+.photo-card figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.72rem;color:var(--muted);font-style:italic}
 
 .sparkles{position:absolute;inset:0;pointer-events:none;z-index:1}
 .spark{position:absolute;color:#e9a8c1;font-size:14px;opacity:.85;animation:twinkle 4s ease-in-out infinite}
@@ -118,15 +118,17 @@ button{font:inherit;cursor:pointer}
 @media(max-width:850px){
   .hero{grid-template-columns:1fr 1fr}
   .hero-copy{grid-column:1/-1;order:-1}
-  .photo-card img{height:190px}
+  .photo-card img{height:168px}
+  .photo-card{max-width:172px}
   .span4,.span5,.span7,.span8{grid-column:span 12}
 }
 @media(max-width:580px){
-  .shell{width:100%;margin:0;border-radius:0}
+  .shell{width:100%;margin:0;border-radius:0;padding-bottom:86px}
   .topbar{position:relative;flex-direction:column}
   .nav a{font-size:.75rem;padding:8px 10px}
   .hero{padding:26px 16px}
-  .photo-card img{height:160px}
+  .photo-card img{height:150px}
+  .photo-card{max-width:150px}
   .section{padding:18px 14px}
   .grid{gap:11px}
   .span12{grid-column:span 12}
