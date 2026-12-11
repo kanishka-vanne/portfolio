@@ -167,3 +167,16 @@ button{font:inherit;cursor:pointer}
 .cookie-pop.in{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 .cookie-pop p{margin:0;font-size:.88rem;line-height:1.4;color:#6d3f56;font-weight:600}
 .cp-spark{color:#d2799f;font-size:.95rem;animation:twinkle 2.2s ease-in-out infinite}
+
+/* ---------- like button ---------- */
+.tilebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 4px}
+.tilebar figcaption{padding:0;letter-spacing:.14em}
+.like{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0cbdb;background:#fdf1f6;color:#b4618a;
+  border-radius:999px;padding:3px 9px 3px 7px;font-size:.72rem;font-weight:700;cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;font-family:inherit}
+.like .heart{font-size:.95rem;line-height:1;transition:transform .25s ease}
+.like:hover{background:#fbe2ee;transform:translateY(-1px)}
+.like.liked{background:#f7cadf;border-color:#e79fbe;color:#8d3f68}
+.like.liked .heart{transform:scale(1.15)}
+.like.pop{animation:likepop .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes likepop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
