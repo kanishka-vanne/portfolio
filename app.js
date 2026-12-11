@@ -121,7 +121,7 @@
           var src=t.querySelector('img').getAttribute('src');
           img.setAttribute('src',src);
           lb.classList.add('open');
-        },260);
+        },320);
       });
     });
     lb.addEventListener('click',function(){ lb.classList.remove('open'); });

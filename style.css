@@ -169,7 +169,7 @@ button{font:inherit;cursor:pointer}
 .cp-spark{color:#d2799f;font-size:.95rem;animation:twinkle 2.2s ease-in-out infinite}
 
 /* ---------- like button ---------- */
-.tilebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 4px}
+.tilebar{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 2px 4px}
 .tilebar figcaption{padding:0;letter-spacing:.14em}
 .like{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0cbdb;background:#fdf1f6;color:#b4618a;
   border-radius:999px;padding:3px 9px 3px 7px;font-size:.72rem;font-weight:700;cursor:pointer;
