@@ -79,16 +79,43 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
   }
 
-  /* --- sound on/off, starts on the first tap anywhere --- */
+  /* --- one button: music on/off + a thought from Kanishka --- */
   var audio=document.getElementById('bgm'), btn=document.getElementById('soundbtn');
   var MUTE_KEY='kv-sound';
+  var notes=[
+    'I started drawing because I couldn\'t say some things out loud. So I draw them instead.',
+    'Everything here is pencil first, confidence later.',
+    'Some words change everything. These drawings are mine.',
+    'Two years, one notebook, and a lot of erasers.',
+    'If one of these feels like you, then it\'s yours too.',
+    'I\'m 18 and still figuring it out. That\'s allowed, right?',
+    'This is my universe. You\'re welcome in it.'
+  ];
+  var pop=null,popTimer=null,lastNote=-1;
   function setIcon(on){
     if(!btn) return;
     btn.textContent = on ? '🍪' : '🔇';
     if(on){ btn.classList.add('playing'); } else { btn.classList.remove('playing'); }
-    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-    btn.dataset.on = on ? '1' : '0';
-    btn.title = on ? 'Sound on' : 'Sound off';
+    btn.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on');
+    btn.title = on ? 'Music on' : 'Music off';
+  }
+  function showNote(){
+    var i=Math.floor(Math.random()*notes.length);
+    if(notes.length>1 && i===lastNote){ i=(i+1)%notes.length; }
+    lastNote=i;
+    if(pop){ clearTimeout(popTimer); pop.remove(); }
+    pop=document.createElement('div');
+    pop.className='cookie-pop';
+    pop.innerHTML='<span class="cp-spark">✦</span><p></p><span class="cp-spark">✦</span>';
+    pop.querySelector('p').textContent=notes[i];
+    document.body.appendChild(pop);
+    requestAnimationFrame(function(){ pop.classList.add('in'); });
+    popTimer=setTimeout(function(){
+      if(!pop) return;
+      pop.classList.remove('in');
+      var dead=pop; pop=null;
+      setTimeout(function(){ dead.remove(); },380);
+    },4600);
   }
   function startAudio(){
     if(!audio) return;
@@ -109,6 +136,7 @@
       ev.stopPropagation();
       if(audio.paused){ try{ localStorage.setItem(MUTE_KEY,'on'); }catch(e){} startAudio(); }
       else { try{ localStorage.setItem(MUTE_KEY,'off'); }catch(e){} stopAudio(); }
+      showNote();
     });
     function armOnce(ev){
       if(ev.target && ev.target.closest && ev.target.closest('#soundbtn')) return;
